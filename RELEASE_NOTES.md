@@ -1,7 +1,8 @@
-## aidisclose v1.13.1 (2026-08-18)
+## aidisclose v1.13.2 (2026-11-27)
 Maintenance and refinement release. No changes to the public command interface.
 
 ### Bug Fixes
+*   Citations in the disclosure footnotes now use `\parencite` when it is available (falling back to `\cite`). With author-year styles such as `biblatex-apa`, `\cite` is narrative, so the footnotes read "LuaLaTeX The LaTeX Project team, 1985" instead of "LuaLaTeX (The LaTeX Project team, 1985)". Numeric styles are unaffected.
 *   Added the missing `<declares>` placeholder to the preamble substitution (previously only `<acknowledges>` and `<accept>` were replaced).
 *   Declared the internal `\l__aid_iso_code_tl` variable explicitly (it was used without a prior declaration).
 *   Used global assignment (`\clist_gset` / `\int_gset`) for the global author-context variables.

@@ -6,10 +6,10 @@
 % This file may be distributed and/or modified under the conditions of
 % the LaTeX Project Public License, either version 1.3c of this license
 % or (at your option) any later version.
-\def\aidversion{1.13.1}
+\def\aidversion{1.13.2}
 %
 \NeedsTeXFormat{LaTeX2e}[2022/06/01]
-\ProvidesExplPackage {aidisclose} {2026/08/18} {\aidversion}
+\ProvidesExplPackage {aidisclose} {2026/11/27} {\aidversion}
   {Utilities for Generative AI disclosure checklist and statements}
 
 % =========================================================
@@ -331,16 +331,23 @@
       {
         \footnote{
           \AIDGetString { footnote }
-          \nobreakspace \cite{Lourenco:2025:aidisclose}.
+          \nobreakspace \__aid_cite:n { Lourenco:2025:aidisclose }.
         }
       }
+  }
+
+\cs_new_protected:Npn \__aid_cite:n #1
+  {
+    \cs_if_exist:NTF \parencite
+      { \parencite {#1} }
+      { \cite {#1} }
   }
 
 \cs_new_protected:Npn \CiteLaTeX
   {
     \bool_if:NF \g__aid_nocite_bool
       {
-        \nobreakspace  \cite{latex-project}
+        \nobreakspace  \__aid_cite:n { latex-project }
       }
   }
 
@@ -348,7 +355,7 @@
   {
     \bool_if:NF \g__aid_nocite_bool
       {
-        \nobreakspace  \cite{Suchikova:2025:GAIDeT}
+        \nobreakspace  \__aid_cite:n { Suchikova:2025:GAIDeT }
       }
   }
 
